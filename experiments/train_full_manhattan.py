@@ -4,6 +4,8 @@ from environments.manhattan_graph_env import(
 
 import random
 
+import pickle
+
 class FullManhattanQLearningAgent:
 
     def __init__(
@@ -136,7 +138,7 @@ def train():
 
     agent = FullManhattanQLearningAgent()
 
-    episodes = 5000
+    episodes = 6000
     max_steps = 500
 
     successes = 0
@@ -251,6 +253,26 @@ def train():
         f"Q-Table Entries: "
         f"{len(agent.q_table)}"
     )
+
+    with open(
+        "manhattan_q_table.pkl",
+        "wb"
+    ) as file:
+
+        pickle.dump(
+            agent.q_table,
+            file
+        )
+
+    print(
+        "\nQ-Table saved:"
+    )
+
+    print(
+        "manhattan_q_table.pkl"
+    )
+
+
 
 if __name__ == "__main__":
 

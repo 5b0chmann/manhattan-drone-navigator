@@ -469,12 +469,14 @@ Q-Learning Agent : 95.00%
 
 ### Training Configuration
 
+Primary Training Run
+
 ```text
 Episodes  : 5000
 Max Steps : 500
 ```
 
-### Final Results
+### Best Results
 
 ```text
 Episodes         : 5000
@@ -498,6 +500,37 @@ Episode 4500  : 94.51%
 Episode 5000  : 95.00%
 ```
 
+### Convergence Validation
+
+To investigate whether additional training
+would further improve performance,
+an additional training run with
+6000 episodes was performed.
+
+```text
+Episodes         : 6000
+Successes        : 5660
+Success Rate     : 94.33%
+Q-Table Entries  : 5218
+Q-Table Saved    : True
+
+Saved Model      :
+manhattan_q_table.pkl
+```
+
+Observation:
+
+```text
+Additional training beyond
+5000 episodes did not produce
+a meaningful improvement.
+
+Performance remained within
+the same range, suggesting
+that the learning process
+had largely converged.
+```
+
 ### Conclusion
 
 ```text
@@ -515,15 +548,22 @@ to
 
 95.00% success rate
 (Q-Learning).
+
+A follow-up convergence run
+with 6000 episodes confirmed
+that performance gains had
+largely plateaued.
 ```
 
 Result:
 
 ✅ Full Manhattan Q-Learning completed.
 
-✅ Success Rate reached 95.00%.
+✅ Best Success Rate reached 95.00%.
 
-✅ Q-Learning successfully scaled to the complete Manhattan street network.
+✅ Convergence behavior validated with an additional 6000-episode run.
+
+✅ Q-Table persistence implemented.
 
 ✅ Phase 5D.3 completed.
 
@@ -546,6 +586,7 @@ A* vs Q-Learning
 
 Route Efficiency
 Policy Quality
+Policy Replay
 ```
 
 Research Question:
@@ -722,12 +763,12 @@ manhattan-drone-navigator/
 ├── experiments/
 │   ├── analytics.py
 │   ├── train_mini_manhattan.py
-|   ├── test_full_manhattan_env.py
-|   ├── random_agent_full_manhattan.py
-|   ├── train_full_manhattan.py
-│   └── train_neighborhood_manhattan.py
-|   └── random_agent_benchmark.py
-|   └── evaluation.py
+│   ├── train_neighborhood_manhattan.py
+│   ├── test_full_manhattan_env.py
+│   ├── random_agent_full_manhattan.py
+│   ├── train_full_manhattan.py
+│   ├── random_agent_benchmark.py
+│   └── evaluation.py
 │
 ├── maps/
 │   ├── manhattan.graphml
