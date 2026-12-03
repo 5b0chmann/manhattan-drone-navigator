@@ -8,78 +8,71 @@ from experiments.train_full_manhattan import (
     FullManhattanQLearningAgent
 )
 
-MODEL_PATH = (
-    "models/manhattan_q_table.pkl"
-)
+MODEL_PATHS = [
+    "models/manhattan_q_table.pkl",
+    "models/q_table_run_1.pkl",
+    "models/q_table_run_2.pkl"
+]
 
 EVALUATION_EPISODES = 100
 MAX_STEPS = 500
+
+def calculate_distance(
+        graph,
+        node_list
+):
+
+    distance = 0.0
+
+    for i in range(
+        len(node_list) - 1
+    ):
+
+        u = node_list[i]
+        v = node_list[i + 1]
+
+        edge_data = graph.get_edge_data(
+            u,
+            v
+        )
+
+        if edge_data:
+
+            first_edge = list(
+                edge_data.values()
+            )[0]
+
+            distance += (
+                first_edge["length"]
+            )
+
+    return distance
 
 def evaluate():
 
     env = ManhattanGraphEnv()
 
-    agent = FullManhattanQLearningAgent()
-
-    with open(
-        MODEL_PATH,
-        "rb"
-    ) as file:
-
-        agent.q_table = (
-            pickle.load(file)
-        )
-
-    agent.epsilon = 0.0
-
-    successes = 0
-
-    route_lengths = []
-
     route = env.a_star_route()
 
-    a_star_distance = 0.0
-
-    for i in range(
-        len(route) - 1
-    ):
-
-        u = route[i]
-        v = route[i + 1]
-
-        edge_data = env.graph.get_edge_data(
-            u,
-            v
+    a_star_distance = (
+        calculate_distance(
+            env.graph,
+            route
         )
-
-        first_edge = list(
-            edge_data.values()
-        )[0]
-
-        a_star_distance += (
-            first_edge["length"]
-        )
-
-    print(
-        f"A* First Nodes: "
-        f"{route[:10]}"
     )
 
     print(
-        f"A* Last Nodes: "
-        f"{route[-10:]}"
+        "\n=== A* REFERENCE ==="
     )
 
     print(
-        "\n=== POLICY EVALUATION ==="
+        f"Start Node: "
+        f"{env.start_node}"
     )
 
     print(
-        f"\nStart Node: {env.start_node}"
-    )
-
-    print(
-        f"Goal Node: {env.goal_node}"
+        f"Goal Node: "
+        f"{env.goal_node}"
     )
 
     print(
@@ -88,11 +81,8 @@ def evaluate():
     )
 
     print(
-        f"A* Nodes: {len(route)}"
-    )
-
-    print(
-        f"A* Actions: {len(route) - 1}"
+        f"A* Actions: "
+        f"{len(route) - 1}"
     )
 
     print(
@@ -100,137 +90,145 @@ def evaluate():
         f"{a_star_distance:.2f} m"
     )
 
-    route_distances = []
+    results = []
 
-    for episode in range(
-        EVALUATION_EPISODES
-    ):
+    for model_path in MODEL_PATHS:
 
-        state = env.reset()
+        print(
+            "\n" + "=" * 60
+        )
 
-        visited_nodes = [state]
+        print(
+            f"Model: {model_path}"
+        )
 
-        for step in range(
-            MAX_STEPS
+        print(
+            "=" * 60
+        )
+
+        agent = (
+            FullManhattanQLearningAgent()
+        )
+
+        with open(
+            model_path,
+            "rb"
+        ) as file:
+
+            agent.q_table = (
+                pickle.load(file)
+            )
+
+        agent.epsilon = 0.0
+
+        successes = 0
+
+        route_distances = []
+
+        for episode in range(
+            EVALUATION_EPISODES
         ):
 
-            actions = (
-                env.get_actions()
-            )
+            state = env.reset()
 
-            if not actions:
-                break
+            visited_nodes = [state]
 
-            action = (
-                agent.choose_action(
-                    state,
-                    actions
-                )
-            )
+            for step in range(
+                MAX_STEPS
+            ):
 
-            next_state, reward, done = (
-                env.step(action)
-            )
-
-            state = next_state
-            visited_nodes.append(state)
-            if done:
-
-                successes += 1
-
-                route_lengths.append(
-                    step + 1
+                actions = (
+                    env.get_actions()
                 )
 
-                route_distance = 0.0
+                if not actions:
+                    break
 
-                for i in range(
-                    len(visited_nodes) - 1
-                ):
+                action = (
+                    agent.choose_action(
+                        state,
+                        actions
+                    )
+                )
 
-                    u = visited_nodes[i]
-                    v = visited_nodes[i + 1]
+                next_state, reward, done = (
+                    env.step(action)
+                )
 
-                    edge_data = env.graph.get_edge_data(
-                        u,
-                        v
+                state = next_state
+
+                visited_nodes.append(state)
+
+                if done:
+
+                    successes += 1
+
+                    route_distance = (
+                        calculate_distance(
+                            env.graph,
+                            visited_nodes
+                        )
                     )
 
-                    if edge_data:
+                    route_distances.append(
+                        route_distance
+                    )
 
-                        first_edge = list(
-                            edge_data.values()
-                        )[0]
+                    if episode == 0:
 
-                        route_distance += (
-                            first_edge["length"]
+                        print()
+
+                        print(
+                            f"RL Nodes: "
+                            f"{len(visited_nodes)}"
                         )
 
-                route_distances.append(
-                    route_distance
-                )
+                        print(
+                            f"RL First Nodes: "
+                            f"{visited_nodes[:10]}"
+                        )
 
-                if episode == 0:
+                        print(
+                            f"RL Last Nodes: "
+                            f"{visited_nodes[-10:]}"
+                        )
 
-                    print(
-                        f"RL Nodes: "
-                        f"{len(visited_nodes)}"
-                    )
-                    
-                    print(
-                        f"RL First Nodes: "
-                        f"{visited_nodes[:10]}"
-                    )
-                    
-                    print(
-                        f"RL Last Nodes: "
-                        f"{visited_nodes[-10:]}"
-                    )
-                
+                    break
 
-                break
+        success_rate = (
+            successes
+            / EVALUATION_EPISODES
+        ) * 100
 
-    success_rate = (
-        successes
-        / EVALUATION_EPISODES
-    ) * 100
+        if not route_distances:
 
-    print()
+            print(
+                "No successful routes."
+            )
 
-    print(
-        f"Evaluation Episodes: "
-        f"{EVALUATION_EPISODES}"
-    )
-    print(
-        f"Success Rate: "
-        f"{success_rate:.2f}%"
-    )
+            continue
 
-    if route_lengths:
-
-        print(
-            f"Best Route Length: "
-            f"{min(route_lengths)}" 
+        average_distance = (
+            sum(route_distances)
+            / len(route_distances)
         )
 
-        print(
-            f"Average Route Length: "
-            f"{sum(route_lengths) / len(route_lengths):.2f}"
+        distance_difference = (
+            average_distance
+            - a_star_distance
         )
 
-        print(
-            f"Worst Route Length: "
-            f"{max(route_lengths)}"
-        )
-
-        print(
-            f"First 10 Routes: "
-            f"{route_lengths[:10]}"
-        )
-
-    if route_distances:
+        percentage_difference = (
+            distance_difference
+            / a_star_distance
+        ) * 100
 
         print()
+
+        print(
+            f"Success Rate: "
+            f"{success_rate:.2f}%"
+        )
 
         print(
             f"Best Route Distance: "
@@ -239,30 +237,13 @@ def evaluate():
 
         print(
             f"Average Route Distance: "
-            f"{sum(route_distances) / len(route_distances):.2f} m"
+            f"{average_distance:.2f} m"
         )
 
         print(
             f"Worst Route Distance: "
             f"{max(route_distances):.2f} m"
         )
-
-        average_rl_distance = (
-            sum(route_distances)
-            / len(route_distances)
-        )
-
-        distance_difference = (
-            average_rl_distance
-            - a_star_distance
-        )
-
-        percentage_difference = (
-            (distance_difference 
-            / a_star_distance)
-        ) * 100
-
-        print()
 
         print(
             f"Distance Difference: "
@@ -272,6 +253,59 @@ def evaluate():
         print(
             f"Relative Difference: "
             f"{percentage_difference:.2f}%"
+        )
+
+        results.append(
+            (
+                model_path,
+                success_rate,
+                average_distance,
+                percentage_difference
+            )
+        )
+
+    print(
+        "\n" + "=" * 60
+    )
+
+    results.sort(
+        key=lambda x: x[3]
+    )
+
+    print(
+        "FINAL COMPARISON"
+    )
+
+    print(
+        "=" * 60
+    )
+
+    for (
+        model,
+        success,
+        distance,
+        difference
+    ) in results:
+
+        print()
+
+        print(
+            f"Model: {model}"
+        )
+
+        print(
+            f"Success Rate: "
+            f"{success:.2f}%"
+        )
+
+        print(
+            f"Distance: "
+            f"{distance:.2f} m"
+        )
+
+        print(
+            f"Relative Difference: "
+            f"{difference:.2f}%"
         )
 
 if __name__ == "__main__":

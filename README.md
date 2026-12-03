@@ -743,6 +743,100 @@ further policy analysis.
 
 ---
 
+## ✅ Phase 5D.4 – Policy Evaluation (Part II)
+
+### Objective
+
+Compare independently trained
+Q-Learning policies using the
+same Manhattan navigation task.
+
+### A* Reference
+
+```text
+Distance : 10332.86 m
+```
+
+### Policy Comparison
+
+```text
+manhattan_q_table.pkl
+
+Distance            : 10929.99 m
+Relative Difference : 5.78%
+Success Rate        : 100.00%
+```
+
+```text
+q_table_run_2.pkl
+
+Distance            : 10979.62 m
+Relative Difference : 6.26%
+Success Rate        : 100.00%
+```
+
+```text
+q_table_run_1.pkl
+
+Distance            : 11085.77 m
+Relative Difference : 7.29%
+Success Rate        : 100.00%
+```
+
+### Ranking
+
+```text
+1. manhattan_q_table.pkl
+   5.78%
+
+2. q_table_run_2.pkl
+   6.26%
+
+3. q_table_run_1.pkl
+   7.29%
+```
+
+### Observation
+
+```text
+All three policies reached
+100% success rate.
+
+Differences appeared in
+route quality rather than
+goal completion.
+
+The original Manhattan
+Q-Table produced the
+closest approximation to
+the optimal A* solution.
+```
+
+### Conclusion
+
+```text
+Independent training runs
+produce slightly different
+navigation policies.
+
+The best learned policy
+remained within 5.78%
+of the optimal A* route.
+```
+
+Result:
+
+✅ Multi-policy comparison completed.
+
+✅ Best policy identified.
+
+✅ Reproducibility further validated.
+
+✅ Ready for Phase 5D.5 –
+Generalization Evaluation.
+
+---
+
 ## 🚧 Phase 5D.5 – Generalization Evaluation
 
 ### Objective
