@@ -228,7 +228,7 @@ Goal Reached : True
 
 Result:
 
-✅ Real-world Manhattan route successfully generated and visualized. 【1-5cc63b】【2-8eba5a】【3-d754b7】
+✅ Real-world Manhattan street network successfully generated and visualized.
 
 ---
 
@@ -605,11 +605,13 @@ Q-Table Entries : 5055
 
 ### Saved Models
 
+```text
 models/
 
 ├── manhattan_q_table.pkl
 ├── q_table_run_1.pkl
 └── q_table_run_2.pkl
+```
 
 ### Observation
 
