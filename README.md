@@ -569,6 +569,91 @@ Result:
 
 ---
 
+## ✅ Phase 5D.3A – Reproducibility Study
+
+### Objective
+
+Validate whether Full Manhattan Q-Learning
+produces consistent results across
+independent training runs.
+
+### Environment
+
+```text
+Nodes : 4630
+Edges : 9915
+```
+
+### A* Baseline
+
+```text
+Route Length : 134 Nodes
+Goal Reached : True
+```
+
+### Independent Training Runs
+
+```text
+Run 1
+Success Rate : 94.57%
+Q-Table Entries : 5009
+
+Run 2
+Success Rate : 95.77%
+Q-Table Entries : 5055
+```
+
+### Saved Models
+
+models/
+
+├── manhattan_q_table.pkl
+├── q_table_run_1.pkl
+└── q_table_run_2.pkl
+
+### Observation
+
+```text
+Both independent training runs
+converged to approximately
+95% success rate.
+
+Performance remained within
+a narrow range despite
+different random exploration
+during training.
+```
+
+### Conclusion
+
+```text
+The Full Manhattan Q-Learning
+result is reproducible.
+
+Independent training runs
+consistently achieved
+approximately 95% success rate
+on the complete Manhattan
+street network.
+
+The stored Q-Tables provide
+the foundation for the next
+project phase:
+Policy Evaluation.
+```
+
+Result:
+
+✅ Reproducibility validated.
+
+✅ Independent Q-Tables saved.
+
+✅ Models added to repository.
+
+✅ Ready for Phase 5D.4 Policy Evaluation.
+
+---
+
 ## 🚧 Phase 5D.4 – Policy Evaluation
 
 Current Goal:
