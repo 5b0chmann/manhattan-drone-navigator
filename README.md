@@ -656,32 +656,175 @@ Result:
 
 ---
 
-## 🚧 Phase 5D.4 – Policy Evaluation
+## ✅ Phase 5D.4 – Policy Evaluation (Part I)
 
-Current Goal:
+### Objective
 
-Evaluate route quality and compare learned policies against the A* optimum.
+Evaluate route quality and compare
+learned policies against the
+A* optimum.
 
-Planned Metrics:
+### Evaluation Setup
 
 ```text
-Average Success Steps
-Best Success Steps
-Worst Success Steps
+Start Node : 42421728
+Goal Node  : 42424408
 
-A* vs Q-Learning
-
-Route Efficiency
-Policy Quality
-Policy Replay
+Evaluation Episodes : 100
 ```
 
-Research Question:
+### A* Reference Route
 
 ```text
-How close can
-Q-Learning get to
-the optimal A* route?
+Nodes     : 134
+Actions   : 133
+Distance  : 10332.86 m
+```
+
+### Learned Q-Learning Policy
+
+```text
+Nodes     : 127
+Actions   : 126
+Distance  : 10929.99 m
+
+Success Rate : 100.00%
+```
+
+### Route Quality Analysis
+
+```text
+Distance Difference : 597.13 m
+
+Relative Difference : 5.78%
+```
+
+### Observation
+
+```text
+The learned policy consistently
+reached the goal in every
+evaluation episode.
+
+The policy followed a stable
+and reproducible route.
+
+Although the learned route used
+fewer nodes than the A* route,
+its overall travel distance was
+5.78% longer.
+```
+
+### Conclusion
+
+```text
+Q-Learning successfully learned
+a reliable navigation policy
+for the Manhattan street network.
+
+The learned policy achieved
+100% success rate and produced
+routes within approximately
+6% of the optimal A* solution.
+```
+
+Result:
+
+✅ Policy evaluation completed.
+
+✅ 100.00% success rate achieved.
+
+✅ Route distance measured.
+
+✅ Relative gap to A* quantified.
+
+✅ Foundation established for
+further policy analysis.
+
+---
+
+## 🚧 Phase 5D.5 – Generalization Evaluation
+
+### Objective
+
+Evaluate whether the learned
+Q-Learning policy can generalize
+beyond a single fixed start-goal
+configuration.
+
+### Motivation
+
+Phase 5D.4 demonstrated that
+the learned policy achieved
+100.00% success rate and produced
+a route only 5.78% longer than
+the optimal A* solution.
+
+However, evaluation was performed
+using a single fixed start node
+and a single fixed goal node.
+
+### Planned Evaluation
+
+```text
+Random Start Node
+Fixed Goal Node
+
+Random Start Node
+Random Goal Node
+
+Multiple Route Evaluations
+
+Policy Robustness
+Generalization Capability
+```
+
+### Planned Metrics
+
+```text
+Success Rate
+
+Best Route Distance
+Average Route Distance
+Worst Route Distance
+
+Relative Difference to A*
+
+Route Variability
+```
+
+### Research Questions
+
+```text
+Can the learned policy
+navigate successfully
+from unseen locations?
+
+Can Q-Learning generalize
+across the complete
+Manhattan street network?
+
+How does performance change
+when start and goal nodes
+are varied?
+```
+
+### Expected Outcome
+
+```text
+A robust navigation policy
+should maintain a high
+success rate while keeping
+route distances close to
+the optimal A* solution
+across many different
+navigation tasks.
+```
+
+Result:
+
+```text
+🚧 In Progress
 ```
 
 ---
