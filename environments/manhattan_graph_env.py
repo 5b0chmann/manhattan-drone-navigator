@@ -6,6 +6,8 @@ import osmnx as ox
 
 import networkx as nx
 
+import random
+
 class ManhattanGraphEnv:
 
     def __init__(self):
@@ -111,6 +113,14 @@ class ManhattanGraphEnv:
         )
 
         return path
+
+    def random_reset(self):
+
+        self.current_node = random.choice(
+            self.nodes
+        )
+
+        return self.current_node
 
 if __name__ == "__main__":
     env = ManhattanGraphEnv()

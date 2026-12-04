@@ -177,9 +177,11 @@ Current Status:
 ✅ Phase 5D.1 – Full Manhattan Environment
 ✅ Phase 5D.2 – Random Benchmark
 ✅ Phase 5D.3 – Full Manhattan Q-Learning
+✅ Phase 5D.4 – Policy Evaluation
+✅ Phase 5D.5A – Random Start Generalization
 
 🚧 Current Focus:
-Phase 5D.4 – Policy Evaluation
+Phase 5D.5B – Random Goal Generalization
 ```
 
 ## Goal
@@ -837,88 +839,181 @@ Generalization Evaluation.
 
 ---
 
-## 🚧 Phase 5D.5 – Generalization Evaluation
+## ✅ Phase 5D.5A – Random Start Generalization Evaluation
 
 ### Objective
 
-Evaluate whether the learned
-Q-Learning policy can generalize
-beyond a single fixed start-goal
-configuration.
+Evaluate whether the learned Q-Learning policy can successfully
+reach the fixed goal node when starting from previously unseen
+locations in the Manhattan street network.
 
-### Motivation
-
-Phase 5D.4 demonstrated that
-the learned policy achieved
-100.00% success rate and produced
-a route only 5.78% longer than
-the optimal A* solution.
-
-However, evaluation was performed
-using a single fixed start node
-and a single fixed goal node.
-
-### Planned Evaluation
+### Evaluation Setup
 
 ```text
-Random Start Node
-Fixed Goal Node
+Environment:
+    Manhattan Street Network
 
-Random Start Node
-Random Goal Node
+Goal Node:
+    Fixed
 
-Multiple Route Evaluations
+Start Node:
+    Random
 
-Policy Robustness
-Generalization Capability
+Episodes:
+    100
+
+Maximum Steps:
+    500
 ```
 
-### Planned Metrics
+The policy used for evaluation was:
 
 ```text
-Success Rate
-
-Best Route Distance
-Average Route Distance
-Worst Route Distance
-
-Relative Difference to A*
-
-Route Variability
+models/manhattan_q_table.pkl
 ```
 
-### Research Questions
+The Manhattan road graph and navigation environment were used
+without retraining the agent. 
+
+---
+
+### Results
 
 ```text
-Can the learned policy
-navigate successfully
-from unseen locations?
+Episodes           : 100
 
-Can Q-Learning generalize
-across the complete
-Manhattan street network?
+Successes          : 86
+Failures           : 14
 
-How does performance change
-when start and goal nodes
-are varied?
+Success Rate       : 86.00%
 ```
 
-### Expected Outcome
-
 ```text
-A robust navigation policy
-should maintain a high
-success rate while keeping
-route distances close to
-the optimal A* solution
-across many different
-navigation tasks.
+Best Steps         : 11
+Average Steps      : 104.63
+Worst Steps        : 484
 ```
 
-Result:
+---
+
+### Failure Analysis
 
 ```text
-🚧 In Progress
+Reachable Failures   : 12
+Unreachable Failures : 2
+```
+
+```text
+RL Failure Rate      : 12.00%
+Graph Failure Rate   : 2.00%
+```
+
+Interpretation:
+
+- Reachable failures are start nodes for which a valid path to the goal exists, but the agent failed to reach the target within the evaluation limit.
+- Unreachable failures are graph components with no valid path to the goal node.
+
+---
+
+### Q-Table Coverage Analysis
+
+The Q-table stores state-action pairs:
+
+```text
+(state, action)
+```
+
+and contains:
+
+```text
+Q-Table Entries      : 5218
+Unique Trained States: 2816
+Graph Nodes          : 4630
+```
+
+Training coverage:
+
+```text
+2816 / 4630 ≈ 60.8%
+```
+
+Failure-state coverage:
+
+Observation:
+
+```text
+Across multiple evaluation runs,
+most reachable failures occurred
+outside the training coverage
+of the Q-table.
+
+A smaller number of failures
+occurred in states that were
+present in the training data.
+
+This indicates that state coverage
+is the primary limitation of the
+current tabular Q-Learning approach,
+although some failures cannot be
+explained solely by unseen states.
+```
+
+---
+
+### Key Findings
+
+1. The learned policy generalized successfully to random start nodes.
+
+2. Despite covering only 60.8% of graph nodes during training, 
+   the learned policy achieved success rates between 85% and 91% 
+   during random-start generalization tests.
+
+3. Most failures occurred in states that were never visited
+   during training.
+
+4. A small fraction of failures was caused by disconnected
+   graph components where no valid path to the goal existed.
+
+5. Generalization performance significantly exceeded
+   the percentage of graph states visited during training.
+
+---
+
+### Conclusion
+
+```text
+Generalization was successfully demonstrated.
+
+The policy did not simply memorize a single route.
+Instead, it learned navigation behavior that transferred
+to many previously unseen starting locations across the
+Manhattan street network.
+
+The primary limitation of the current tabular Q-Learning
+approach is state coverage. Failures occur mainly in
+regions of the graph that were never visited during
+training.
+```
+
+### Status
+
+```text
+✅ Phase 5D.5A Completed
+```
+
+### Next Phase
+
+```text
+Phase 5D.5B
+
+Random Start
+Random Goal
+
+Research Question:
+
+Can the learned policy generalize
+to arbitrary navigation tasks
+across the entire Manhattan graph?
 ```
 
 ---
@@ -1041,7 +1136,7 @@ v1.0.0
 Current Version:
 
 ```text
-v0.5.3
+v0.5.8
 ```
 
 Completed:
@@ -1058,12 +1153,15 @@ Completed:
 ✅ Phase 5D.1 – Full Manhattan Environment
 ✅ Phase 5D.2 – Random Benchmark
 ✅ Phase 5D.3 – Full Manhattan Q-Learning
+✅ Phase 5D.3A – Reproducibility Study
+✅ Phase 5D.4 – Policy Evaluation
+✅ Phase 5D.5A – Random Start Generalization
 ```
 
 Current Focus:
 
 ```text
-🚧 Phase 5D.4 – Policy Evaluation
+🚧 Phase 5D.5B – Random Goal Generalization
 ```
 
 ---
@@ -1092,6 +1190,8 @@ manhattan-drone-navigator/
 │   ├── random_agent_full_manhattan.py
 │   ├── train_full_manhattan.py
 │   ├── random_agent_benchmark.py
+│   ├── policy_evaluation.py
+│   ├── generalization_evaluation.py
 │   └── evaluation.py
 │
 ├── maps/
