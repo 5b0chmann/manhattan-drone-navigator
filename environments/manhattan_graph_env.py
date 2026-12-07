@@ -141,7 +141,7 @@ class ManhattanGraphEnv:
                 self.nodes
             )
 
-        self.current_node(
+        self.current_node = (
             self.start_node
         )
 
