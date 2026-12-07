@@ -1001,19 +1001,197 @@ training.
 ✅ Phase 5D.5A Completed
 ```
 
-### Next Phase
+## ✅ Phase 5D.5B – Random Goal Generalization
+
+### Objective
+
+Evaluate whether a Q-Learning policy trained for a
+single fixed destination can generalize to arbitrary
+navigation tasks across the Manhattan street network.
+
+### Evaluation Setup
 
 ```text
-Phase 5D.5B
+Environment:
+    Manhattan Street Network
 
+Start Node:
+    Random
+
+Goal Node:
+    Random
+
+Episodes:
+    100
+
+Maximum Steps:
+    500
+```
+
+Policy:
+
+```text
+models/manhattan_q_table.pkl
+```
+
+The policy was evaluated without retraining.
+For every episode a new random start node and
+a new random goal node were selected. 
+
+---
+
+### Results
+
+```text
+Episodes      : 100
+
+Successes     : 1
+Failures      : 99
+
+Success Rate  : 1.00%
+```
+
+```text
+Best Steps    : 38
+Average Steps : 38.00
+Worst Steps   : 38
+```
+
+---
+
+### Comparison with Phase 5D.5A
+
+```text
+Random Start
+Fixed Goal
+
+Success Rate:
+86.00%
+```
+
+↓
+
+```text
 Random Start
 Random Goal
 
+Success Rate:
+1.00%
+```
+
+---
+
+### Observation
+
+```text
+The learned policy was able to
+generalize across different
+starting locations when the
+goal remained fixed.
+
+However, performance collapsed
+when both start and goal nodes
+were randomized.
+
+Only 1 out of 100 episodes
+successfully reached the target.
+```
+
+---
+
+### Interpretation
+
+The trained Q-Table learned a navigation strategy
+toward a specific destination rather than a
+goal-independent routing policy.
+
+The stored Q-values encode:
+
+```text
+State
+→ Action
+```
+
+for a particular goal node.
+
+They do not represent a general navigation strategy:
+
+```text
+(State, Goal)
+→ Action
+```
+
+Consequently, changing the goal node invalidates
+most of the learned decision structure.
+
+---
+
+### Key Findings
+
+1. Random-start generalization was successful
+   (86–91% success rate). 
+
+2. Random-goal generalization failed
+   (1% success rate).
+
+3. The learned policy is highly goal-dependent.
+
+4. Tabular Q-Learning successfully learned a route
+   to a specific destination but did not learn a
+   reusable graph-navigation strategy.
+
+5. The experiment reveals a fundamental limitation
+   of the current state representation.
+
+---
+
+### Conclusion
+
+```text
+Goal generalization was not achieved.
+
+The learned policy successfully
+generalized across starting
+locations but failed to
+generalize across arbitrary
+goal locations.
+
+The stored Q-values represent
+a destination-specific policy
+rather than a universal
+navigation strategy for the
+Manhattan graph.
+
+Future work should incorporate
+goal information directly into
+the state representation or
+transition to Deep Reinforcement
+Learning approaches.
+```
+
+### Result
+
+✅ Random Goal Evaluation completed.
+
+✅ Limitation of fixed-goal Q-Learning identified.
+
+✅ Goal-dependent behavior verified.
+
+✅ Motivation established for future
+goal-conditioned and deep RL approaches.
+
+### Next Phase
+
+```text
+Phase 5D.5C
+
+Goal-Conditioned Navigation
+
 Research Question:
 
-Can the learned policy generalize
-to arbitrary navigation tasks
-across the entire Manhattan graph?
+Can a policy learn arbitrary
+routes if the goal node becomes
+part of the state representation?
 ```
 
 ---

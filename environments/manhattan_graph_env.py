@@ -122,6 +122,31 @@ class ManhattanGraphEnv:
 
         return self.current_node
 
+    def random_start_goal_reset(self):
+
+        self.start_node = random.choice(
+            self.nodes
+        )
+
+        self.goal_node = random.choice(
+            self.nodes
+        )
+
+        while (
+            self.goal_node
+            == self.start_node
+        ):
+
+            self.goal_node = random.choice(
+                self.nodes
+            )
+
+        self.current_node(
+            self.start_node
+        )
+
+        return self.current_node
+
 if __name__ == "__main__":
     env = ManhattanGraphEnv()
 
