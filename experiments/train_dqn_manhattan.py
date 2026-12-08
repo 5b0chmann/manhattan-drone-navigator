@@ -29,11 +29,19 @@ CSV_PATH = ("/content/drive/MyDrive/"
     "dqn_learning_curve.csv"
 )
 
+EPISODE_LOG_PATH = (
+    "/content/drive/MyDrive/"
+    "Colab Notebooks/"
+    "Manhattan-Drone-Navigator/"
+    "results/"
+    "episode_log.csv"    
+)
+
 #--------------------------------
 # HYPERPARAMETERS
 #--------------------------------
 
-EPISODES = 5
+EPISODES = 1000
 
 MAX_STEPS = 500
 
@@ -387,6 +395,8 @@ def train():
 
     learning_curve = []
 
+    episode_log = []
+
     update_counter = 0
 
 
@@ -395,6 +405,12 @@ def train():
     ):
 
         env.random_start_goal_reset()
+
+        start_node = env.current_node
+
+        goal_node = env.goal_node
+
+        done = False
 
         for step in range(
             MAX_STEPS
@@ -407,6 +423,7 @@ def train():
             goal_node = (
                 env.goal_node
             )
+            
 
             action = choose_action(
 
@@ -532,7 +549,63 @@ def train():
                 successes += 1
                         
                 break
-            
+
+        goal_data = env.graph.nodes[goal_node]
+        
+        final_data = env.graph.nodes[env.current_node]
+        
+        distance_to_goal = (
+
+        
+            abs(
+                final_data["x"]
+                - goal_data["x"]
+            )
+                                
+            +
+                                
+            abs(
+                final_data["y"]
+                - goal_data["y"]
+            )
+        
+        )
+
+        episode_log.append(
+
+            {
+                "episode": episode + 1,
+
+                "start_node": start_node,
+
+                "goal_node": goal_node,
+
+                "final_node": env.current_node,
+
+                "success": done,
+
+                "steps": step + 1,
+
+                "goal_x":
+                env.graph.nodes[goal_node]["x"],
+
+                "goal_y":
+                env.graph.nodes[goal_node]["y"],
+
+                "final_x":
+                env.graph.nodes[
+                    env.current_node
+                    ]["x"],
+
+                "final_y":
+                env.graph.nodes[
+                    env.current_node
+                    ]["y"],
+
+                "distance_to_goal":
+                distance_to_goal
+            }
+        )            
 
         if (
 
@@ -595,7 +668,7 @@ def train():
                 f"{success_rate:.2f}%"
 
                 f" | Epsilon: "
-                f"{epsilon:.3f }"
+                f"{epsilon:.3f}"
             )
     torch.save(
 
@@ -614,6 +687,13 @@ def train():
             index=False
 
         )
+
+    pd.DataFrame(
+        episode_log
+    ).to_csv(
+        EPISODE_LOG_PATH,
+        index=False
+    )
 
     print(
         "\nTraining finished."
