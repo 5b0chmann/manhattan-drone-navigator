@@ -163,7 +163,7 @@ def train():
     env = ManhattanGraphEnv()
 
     agent = (
-        GoalconditionedQLearningAgent()
+        GoalConditionedQLearningAgent()
     )
 
     successes = 0
