@@ -1180,19 +1180,83 @@ Learning approaches.
 ✅ Motivation established for future
 goal-conditioned and deep RL approaches.
 
-### Next Phase
+### Phase 5D.5C
 
-```text
-Phase 5D.5C
-
-Goal-Conditioned Navigation
+Goal-Conditioned Navigation with DQN
 
 Research Question:
 
-Can a policy learn arbitrary
-routes if the goal node becomes
+Can a policy learn arbitrary routes if the goal node becomes
 part of the state representation?
-```
+
+### Result
+
+A Deep Q-Network (DQN) was trained on the Manhattan street graph
+using a goal-conditioned state representation consisting of:
+
+- current node coordinates
+- goal node coordinates
+- candidate node coordinates
+
+Training setup:
+
+- 1000 episodes
+- maximum 500 steps per episode
+
+Observed outcome:
+
+- 7 successful episodes out of 1000
+- final success rate below 1 %
+- 763 episodes reached the maximum step limit of 500 steps
+
+### Additional Diagnostics
+
+An episode logger was introduced and recorded:
+
+- start node
+- goal node
+- final node
+- success flag
+- episode length
+- goal coordinates
+- final coordinates
+- coordinate-based distance to goal
+
+Analysis showed that most failed episodes ended at the step limit,
+indicating that the agent frequently failed to reach the goal within
+the available search horizon.
+
+### Interpretation
+
+The experiments demonstrate that a goal-conditioned policy can
+occasionally reach arbitrary target nodes.
+
+However, the current results are not sufficient to conclude that the
+present state representation supports reliable navigation in the
+Manhattan street network.
+
+The logged distance metric is based on coordinate differences and not
+on graph distance. Therefore no strong conclusion can yet be drawn
+about how close unsuccessful episodes finished relative to the target
+within the street network.
+
+### Conclusion
+
+The hypothesis is currently only partially supported.
+
+Including the goal node in the state representation appears to make
+goal-conditioned navigation possible in principle, but the current
+feature representation and training setup do not achieve reliable
+performance.
+
+### Next Phase
+
+Investigate richer state representations, including:
+
+- relative goal direction
+- graph-based distance metrics
+- shortest-path related features
+- alternative reward formulations
 
 ---
 
