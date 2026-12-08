@@ -16,17 +16,19 @@ from environments.manhattan_graph_env import (
 # PATHS
 #--------------------------------
 
+RUN_NAME = "dqn_v2"
+
 MODEL_PATH = ("/content/drive/MyDrive/"
     "Colab Notebooks/"
     "Manhattan-Drone-Navigator/"
     "q-tables/"
-    "dqn_manhattan.pt")
+    f"{RUN_NAME}_manhattan.pt")
 
 CSV_PATH = ("/content/drive/MyDrive/"
     "Colab Notebooks/"
     "Manhattan-Drone-Navigator/"
     "results/"
-    "dqn_learning_curve.csv"
+    f"{RUN_NAME}_learning_curve.csv"
 )
 
 EPISODE_LOG_PATH = (
@@ -34,7 +36,7 @@ EPISODE_LOG_PATH = (
     "Colab Notebooks/"
     "Manhattan-Drone-Navigator/"
     "results/"
-    "episode_log.csv"    
+    f"{RUN_NAME}_episode_log.csv"    
 )
 
 #--------------------------------
