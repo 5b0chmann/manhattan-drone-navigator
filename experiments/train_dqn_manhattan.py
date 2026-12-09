@@ -16,7 +16,7 @@ from environments.manhattan_graph_env import (
 # PATHS
 #--------------------------------
 
-RUN_NAME = "dqn_v2"
+RUN_NAME = "dqn_v3_relative_state"
 
 MODEL_PATH = ("/content/drive/MyDrive/"
     "Colab Notebooks/"
@@ -177,18 +177,38 @@ def encode_edge_state(
         candidate_node
     ]
 
+    goal_dx = goal["x"] - current["x"]
+    goal_dy = goal["y"] - current["y"]
+
+    candidate_dx = (
+        candidate["x"] - current["x"]
+                
+    )
+    candidate_dy = (
+        candidate["y"] - current["y"]
+    )
+
+
+    current_goal_distance = (
+        abs(goal_dx)
+        +
+        abs(goal_dy)
+    )
+
+    candidate_goal_distance = (
+        abs(goal["x"] - candidate["x"])
+        +
+        abs(goal["y"] - candidate["y"])
+    )
+
     return np.array(
-
         [
-
-            current["x"],
-            current["y"],
-
-            goal["x"],
-            goal["y"],
-
-            candidate["x"],
-            candidate["y"]
+            goal_dx,
+            goal_dy,
+            candidate_dx,
+            candidate_dy,
+            current_goal_distance,
+            candidate_goal_distance
         ],
 
         dtype=np.float32
