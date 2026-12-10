@@ -16,7 +16,7 @@ from environments.manhattan_graph_env import (
 # PATHS
 #--------------------------------
 
-RUN_NAME = "dqn_v3_relative_state"
+RUN_NAME = "dqn_v4_relative_state"
 
 MODEL_PATH = ("/content/drive/MyDrive/"
     "Colab Notebooks/"
@@ -81,15 +81,15 @@ class DQN(nn.Module):
 
         self.network = nn.Sequential(
 
-            nn.Linear(6, 128),
+            nn.Linear(6, 256),
 
             nn.ReLU(),
 
-            nn.Linear(128, 128),
+            nn.Linear(256, 256),
 
             nn.ReLU(),
 
-            nn.Linear(128, 1)
+            nn.Linear(256, 1)
         )
 
     def forward(
