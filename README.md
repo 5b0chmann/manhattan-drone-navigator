@@ -1249,14 +1249,186 @@ goal-conditioned navigation possible in principle, but the current
 feature representation and training setup do not achieve reliable
 performance.
 
-### Next Phase
+# Experiment: DQN v3 vs. DQN v4
 
-Investigate richer state representations, including:
+## Objective
 
-- relative goal direction
-- graph-based distance metrics
-- shortest-path related features
-- alternative reward formulations
+Evaluate whether increasing the capacity of the Deep Q-Network improves navigation performance on a real Manhattan street graph.
+
+The experiment uses:
+
+- the same state representation
+- the same reward function
+- the same training environment
+- the same number of training episodes
+
+Only the neural network architecture was modified.
+
+---
+
+## DQN v3
+
+### Architecture
+
+```text
+6 → 128 → 128 → 1
+```
+
+### Model Size
+
+```text
+17,537 parameters
+```
+
+### Training Results
+
+| Metric | Value |
+|----------|-----------:|
+| Success Rate | 65.7 % |
+| Mean Steps | 203.6 |
+| Median Steps | 149 |
+| Mean Distance to Goal | 0.0163 |
+
+### Successful Episodes
+
+| Metric | Value |
+|----------|-----------:|
+| Mean Steps | 156.1 |
+| Median Steps | 132 |
+| Min Steps | 1 |
+| Max Steps | 497 |
+
+### Failed Episodes
+
+| Metric | Value |
+|----------|-----------:|
+| Mean Distance | 0.0475 |
+| Median Distance | 0.0229 |
+| Min Distance | 0.0002 |
+| Max Distance | 0.2666 |
+
+### Learning Curve
+
+The training success rate increased steadily from approximately 28 % to 65.7 % and converged to a stable plateau after about 600 episodes.
+
+---
+
+## DQN v4
+
+### Architecture
+
+```text
+6 → 256 → 256 → 1
+```
+
+### Model Size
+
+```text
+67,841 parameters
+```
+
+### Training Results
+
+| Metric | Value |
+|----------|-----------:|
+| Success Rate | 60.9 % |
+| Mean Steps | 217.6 |
+| Median Steps | 168 |
+| Mean Distance to Goal | 0.0177 |
+
+### Successful Episodes
+
+| Metric | Value |
+|----------|-----------:|
+| Mean Steps | 165.1 |
+| Median Steps | 145 |
+| Min Steps | 2 |
+| Max Steps | 493 |
+
+### Failed Episodes
+
+| Metric | Value |
+|----------|-----------:|
+| Mean Distance | 0.0452 |
+| Median Distance | 0.0274 |
+| Min Distance | 0.0001 |
+| Max Distance | 0.2333 |
+
+---
+
+## Comparison
+
+| Metric | DQN v3 | DQN v4 |
+|----------|-----------:|-----------:|
+| Success Rate (%) | **65.7** | 60.9 |
+| Mean Steps | **203.6** | 217.6 |
+| Median Steps | **149** | 168 |
+| Successful Episode Mean Steps | **156.1** | 165.1 |
+| Failed Episode Mean Distance | 0.0475 | **0.0452** |
+
+---
+
+## Results
+
+Increasing the network size from 17,537 parameters to 67,841 parameters did **not** improve navigation performance.
+
+Compared to DQN v4, DQN v3 achieved:
+
+- a higher success rate
+- shorter episodes on average
+- fewer steps in successful navigations
+
+DQN v4 ended slightly closer to the goal in failed episodes, but this improvement was not sufficient to increase the overall success rate.
+
+---
+
+## Conclusion
+
+The experimental results suggest that the current performance limit is **not primarily caused by insufficient model capacity**.
+
+The largest improvement during development was obtained by introducing a relative state representation:
+
+```python
+goal_dx
+goal_dy
+candidate_dx
+candidate_dy
+current_goal_distance
+candidate_goal_distance
+```
+
+Increasing the network size alone did not produce additional gains.
+
+These results indicate that future improvements are more likely to come from:
+
+- improved state representations
+- graph-based features
+- improved diagnostics
+- better generalization strategies
+
+rather than larger neural networks.
+
+---
+
+## Next Phase: Graph-Based Diagnostics
+
+The next development step will focus on extending the episode logger with a true graph-based distance metric:
+
+```python
+networkx.shortest_path_length(
+    graph,
+    final_node,
+    goal_node
+)
+```
+
+This will allow the project to measure how many graph edges away from the goal a failed episode terminates, instead of relying solely on coordinate differences.
+
+### Research Question
+
+> Is the current generalization limit caused more by the state representation than by model capacity?
+
+The DQN v3 and DQN v4 results strongly suggest that future progress will come from better features and graph-aware information rather than larger networks.
 
 ---
 
