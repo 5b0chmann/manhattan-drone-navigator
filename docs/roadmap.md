@@ -13,6 +13,8 @@ OpenStreetMap
         +
 Street Network
         +
+Graph Theory
+        +
 Building Data
         +
 Building Heights
@@ -29,7 +31,14 @@ Manhattan Drone Navigator
 Current Version:
 
 ```text
-v0.5.1
+v0.6.x
+```
+
+Current Research Phase:
+
+```text
+Phase 5D.7
+Graph-Based Diagnostics
 ```
 
 ---
@@ -41,7 +50,7 @@ Completed Topics:
 - ✅ Markov Decision Process (MDP)
 - ✅ Reward Functions
 - ✅ Q-Learning
-- ✅ Deep Q-Networks (DQN)
+- ✅ Deep Q-Network (DQN) Fundamentals
 - ✅ PPO Fundamentals
 - ✅ Exploration vs Exploitation
 
@@ -66,7 +75,7 @@ Implemented:
 - ✅ Training Loop
 - ✅ Learned Navigation Policy
 
-State Space:
+Environment:
 
 ```python
 (x, y)
@@ -79,12 +88,6 @@ NORTH
 SOUTH
 EAST
 WEST
-```
-
-Training Result:
-
-```text
-Episode 900 | Total Reward: 118
 ```
 
 Status:
@@ -104,13 +107,6 @@ Implemented:
 - ✅ Collision Penalties
 - ✅ Obstacle-aware Q-Learning
 
-Results:
-
-```text
-Agent learns alternative routes
-while avoiding collisions.
-```
-
 Status:
 
 ```text
@@ -119,24 +115,14 @@ Completed
 
 ---
 
-# ✅ Phase 4 – Environment Analytics
+# ✅ Phase 4 – Analytics & Evaluation
 
 Implemented:
 
 - ✅ Success Rate Analysis
-- ✅ Average Reward Analysis
+- ✅ Reward Analysis
 - ✅ Step Analysis
 - ✅ Performance Evaluation
-
-Results:
-
-```text
-Success Rate : 100.00%
-Average Reward : 117.72
-Average Steps : 20.42
-Best Reward : 118
-Best Steps : 18
-```
 
 Status:
 
@@ -146,36 +132,24 @@ Completed
 
 ---
 
-# 🚧 Phase 5 – Graph Reinforcement Learning
+# ✅ Phase 5.0 – Real Manhattan Street Graph
 
-## Goal
+Goal:
 
-Replace the artificial Grid World with a real Manhattan street network based on OpenStreetMap.
+Replace the artificial Grid World with a real Manhattan street network.
 
-Technologies:
+Implemented:
 
-- OpenStreetMap
-- OSMnx
-- NetworkX
-- Graph Theory
-- Reinforcement Learning
-
----
-
-## ✅ Phase 5.0 – Manhattan Street Graph
-
-Completed:
-
-- ✅ Manhattan graph download
-- ✅ OSMnx integration
-- ✅ GraphML persistence
-- ✅ Graph loading
-- ✅ Node inspection
-- ✅ Neighbor inspection
-- ✅ Shortest path calculation
-- ✅ Graph visualization
-- ✅ Route visualization
-- ✅ A* baseline
+- ✅ OpenStreetMap Integration
+- ✅ OSMnx Graph Download
+- ✅ GraphML Persistence
+- ✅ Graph Loading
+- ✅ Node Inspection
+- ✅ Neighbor Inspection
+- ✅ Shortest Path Calculation
+- ✅ Route Visualization
+- ✅ Graph Visualization
+- ✅ A* Baseline
 
 Graph Statistics:
 
@@ -184,14 +158,6 @@ Nodes : 4630
 Edges : 9915
 ```
 
-A* Baseline:
-
-```text
-Path Length  : 134 Nodes
-Route Length : 10332.86 meters
-Goal Reached : True
-```
-
 Status:
 
 ```text
@@ -200,33 +166,26 @@ Completed
 
 ---
 
-## ✅ Phase 5A – Mini Manhattan
+# ✅ Phase 5A – Mini Manhattan
 
 Goal:
 
 Validate Reinforcement Learning on a small real-world graph.
 
-Environment:
+Implemented:
 
-```text
-Mini Manhattan
-```
+- ✅ MiniManhattanEnv
+- ✅ Graph-Based Action Space
+- ✅ Graph-Based State Space
+- ✅ Q-Learning Pipeline
 
 Results:
 
 ```text
 Nodes          : 9
 Shortest Route : 3 Nodes
-Success Rate   : 95.8%
+Success Rate   : 95.8 %
 ```
-
-Implemented:
-
-- ✅ MiniManhattanEnv
-- ✅ DroneNavigatorAgent
-- ✅ Graph-based actions
-- ✅ Graph-based state space
-- ✅ Q-Learning training pipeline
 
 Status:
 
@@ -236,39 +195,26 @@ Completed
 
 ---
 
-## ✅ Phase 5B – Neighborhood Manhattan
+# ✅ Phase 5B – Neighborhood Manhattan
 
 Goal:
 
 Scale Reinforcement Learning to a larger graph environment.
 
-Environment:
+Implemented:
 
-```text
-Neighborhood Manhattan
-```
+- ✅ NeighborhoodManhattanEnv
+- ✅ Training Pipeline
+- ✅ Performance Evaluation
+- ✅ Graph-Based Navigation
 
 Results:
 
 ```text
 Nodes          : 24
 Shortest Route : 9 Nodes
-Success Rate   : 97.9%
+Success Rate   : 97.9 %
 ```
-
-Agent Statistics:
-
-```text
-Q-Table Entries : 52
-```
-
-Implemented:
-
-- ✅ NeighborhoodManhattanEnv
-- ✅ Neighborhood training pipeline
-- ✅ Success-rate tracking
-- ✅ Performance evaluation
-- ✅ Graph-based navigation
 
 Status:
 
@@ -278,102 +224,209 @@ Completed
 
 ---
 
-## 🚧 Phase 5C – Large Neighborhood Manhattan
+# ✅ Phase 5C – Large Neighborhood Manhattan
 
-### Goal
+Goal:
 
-Scale graph-based Reinforcement Learning beyond small neighborhood environments while maintaining successful navigation performance.
+Investigate the scalability limits of tabular Q-Learning.
 
-### Environment
-
-```text
-Large Neighborhood Manhattan
-```
-
-### Current Results
+Results:
 
 ```text
 Nodes          : 127
 Shortest Route : 11 Nodes
-Success Rate   : 4.0%
+Success Rate   : ~4 %
+Random Agent   : ~2 %
 ```
 
-### Key Observation
-
-The transition from small graph environments to larger Manhattan subgraphs revealed a significant learning challenge.
+Key Finding:
 
 ```text
-Mini Manhattan
-Nodes: 9
-Success Rate: 95.8%
-
-Neighborhood Manhattan
-Nodes: 24
-Success Rate: 97.9%
-
-Large Neighborhood Manhattan
-Nodes: 127
-Success Rate: 3.4%
-
-Random Agent
-Nodes: 127
-Success Rate: 2.0%
+Tabular Q-Learning does not scale
+effectively to larger graph environments.
 ```
 
-### Initial Findings
-
-- Q-Learning significantly outperforms random exploration on small graph environments.
-- Performance remains strong on Neighborhood Manhattan.
-- Scaling from 24 nodes to 127 nodes results in a dramatic reduction in success rate.
-- The Q-Learning agent still performs slightly better than a random agent, indicating that some useful navigation behavior is learned.
-- Additional investigation is required to determine whether the limitation is caused by state-space growth, reward design, local policy loops, or the limits of tabular Q-Learning.
-
-### Research Question
+Status:
 
 ```text
-How well does tabular Q-Learning
-scale to larger real-world street
-graphs before Deep Reinforcement
-Learning becomes necessary?
+Completed
 ```
 
-### Research Question
+---
+
+# ✅ Phase 5D – Full Manhattan Deep Reinforcement Learning
+
+Goal:
+
+Train a Deep Reinforcement Learning agent on the complete Manhattan street graph.
+
+Implemented:
+
+- ✅ Full Manhattan RL Environment
+- ✅ ManhattanGraphEnv
+- ✅ Deep Q-Network Training Pipeline
+- ✅ Model Persistence
+- ✅ Episode Logging
+- ✅ Evaluation Framework
+
+Environment:
 
 ```text
-At which graph size does
-tabular Q-Learning stop scaling
-effectively?
+Full Manhattan
+Nodes : 4630
+Edges : 9915
 ```
 
-### Planned Tasks
-
-- ⬜ Analyze failure cases
-- ⬜ Route efficiency evaluation
-- ⬜ Q-Table growth analysis
-- ⬜ Hyperparameter tuning
-- ⬜ Reward function optimization
-- ⬜ Curriculum learning experiments
-- ⬜ Agent benchmarking
-
-### Evaluation Metrics
+Status:
 
 ```text
-Success Rate
-Route Length
-Training Time
-Q-Table Size
-Goal Completion Rate
+Completed
 ```
 
-### Expected Outcome
+---
+
+# ✅ Phase 5D.5 – Goal-Conditioned Navigation
+
+Goal:
+
+Teach an agent to navigate between arbitrary start-goal pairs rather than a single fixed destination.
+
+Implemented:
+
+- ✅ Goal-Conditioned State Representation
+- ✅ Dynamic Start/Goal Sampling
+- ✅ DQN Training Pipeline
+- ✅ Evaluation Framework
+
+Relative State Features:
+
+```python
+goal_dx
+goal_dy
+
+candidate_dx
+candidate_dy
+
+current_goal_distance
+candidate_goal_distance
+```
+
+Key Result:
 
 ```text
-Identify the scaling limits
-of tabular Q-Learning before
-transitioning to Deep RL methods.
+< 1 %
+↓
+65.7 %
+
+Training Success Rate
 ```
 
-### Status
+Status:
+
+```text
+Completed
+```
+
+---
+
+# ✅ Phase 5D.6 – DQN Capacity Study
+
+Goal:
+
+Determine whether larger neural networks improve navigation performance.
+
+---
+
+## DQN v3
+
+Architecture:
+
+```text
+6 → 128 → 128 → 1
+```
+
+Parameters:
+
+```text
+17,537
+```
+
+Training Result:
+
+```text
+Success Rate: 65.7 %
+```
+
+---
+
+## DQN v4
+
+Architecture:
+
+```text
+6 → 256 → 256 → 1
+```
+
+Parameters:
+
+```text
+67,841
+```
+
+Training Result:
+
+```text
+Success Rate: 60.9 %
+```
+
+---
+
+### Key Finding
+
+Increasing model capacity did not improve navigation performance.
+
+The results suggest that state representation and generalization are currently more important than network size.
+
+Status:
+
+```text
+Completed
+```
+
+---
+
+# 🚧 Phase 5D.7 – Graph-Based Diagnostics
+
+Goal:
+
+Analyze navigation failures using graph-aware metrics.
+
+Planned Features:
+
+```python
+networkx.shortest_path_length(
+    graph,
+    final_node,
+    goal_node
+)
+```
+
+Research Question:
+
+```text
+How close are failed episodes
+to the target node in graph space?
+```
+
+Planned Tasks:
+
+- ⬜ Graph distance logging
+- ⬜ Failure cluster analysis
+- ⬜ Route efficiency analysis
+- ⬜ Node centrality analysis
+- ⬜ Error hotspot visualization
+
+Status:
 
 ```text
 In Progress
@@ -381,41 +434,19 @@ In Progress
 
 ---
 
-## ⬜ Phase 5D – Full Manhattan RL
+# ⬜ Phase 6 – Urban Environment Modeling
 
 Goal:
 
-Train an RL agent on the complete Manhattan street network.
-
-Environment:
-
-```text
-Full Manhattan
-```
-
-Graph:
-
-```text
-Nodes : 4630
-Edges : 9915
-```
-
-Research Question:
-
-```text
-A*
-vs
-Q-Learning
-```
+Introduce realistic urban constraints.
 
 Planned Features:
 
-- ⬜ Full Manhattan RL Environment
-- ⬜ Large Scale Training
-- ⬜ Agent Evaluation
-- ⬜ Runtime Analysis
-- ⬜ Route Efficiency Comparison
-- ⬜ A* vs RL Benchmark
+- ⬜ Building Footprints
+- ⬜ Building Heights
+- ⬜ No-Fly Zones
+- ⬜ Restricted Areas
+- ⬜ Urban Obstacles
 
 Status:
 
@@ -425,41 +456,13 @@ Planned
 
 ---
 
-# ⬜ Phase 6 – Building Data Integration
+# ⬜ Phase 7 – 3D Navigation
 
 Goal:
 
-Introduce realistic urban obstacles.
+Extend navigation from a 2D street graph to 3D urban airspace.
 
-Data Sources:
-
-- OpenStreetMap
-- NYC Open Data
-- GIS Datasets
-- Kaggle
-
-Planned Features:
-
-- ⬜ Building Footprints
-- ⬜ No-Fly Zones
-- ⬜ Restricted Areas
-- ⬜ Urban Obstacles
-
-Target Version:
-
-```text
-v0.6.0
-```
-
----
-
-# ⬜ Phase 7 – 3D Drone Navigation
-
-Goal:
-
-Extend navigation from 2D streets to 3D urban airspace.
-
-State Space:
+State:
 
 ```python
 (node, altitude)
@@ -468,52 +471,55 @@ State Space:
 Actions:
 
 ```text
-LEFT
-RIGHT
-FORWARD
+NORTH
+SOUTH
+EAST
+WEST
 UP
 DOWN
 ```
 
 Planned Features:
 
-- ⬜ Building Heights
 - ⬜ Altitude Control
 - ⬜ Building Avoidance
-- ⬜ Energy-aware Routing
+- ⬜ Energy-Aware Routing
 - ⬜ Wind Simulation
 
-Target Version:
+Status:
 
 ```text
-v0.7.0
+Planned
 ```
 
 ---
 
-# ⬜ Phase 8 – Deep Reinforcement Learning
+# ⬜ Phase 8 – Advanced Deep Reinforcement Learning
 
 Goal:
 
-Scale beyond the limits of tabular Q-Learning.
+Move beyond the current DQN baseline.
 
 Candidates:
 
-- ⬜ DQN
 - ⬜ Double DQN
+- ⬜ Dueling DQN
 - ⬜ PPO
 - ⬜ A2C
+- ⬜ Policy Gradient Methods
 
-Planned Features:
-
-- ⬜ Neural Value Approximation
-- ⬜ Large State Spaces
-- ⬜ Real-world Scalability
-
-Target Version:
+Research Questions:
 
 ```text
-v0.8.0
+Can advanced RL algorithms
+improve generalization on
+large urban graphs?
+```
+
+Status:
+
+```text
+Planned
 ```
 
 ---
@@ -526,18 +532,19 @@ Create a realistic urban drone navigation simulator.
 
 Features:
 
-- ⬜ Real Manhattan Street Network
+- ⬜ Real Manhattan Graph
+- ⬜ Building Data
 - ⬜ Building Heights
 - ⬜ 3D Navigation
-- ⬜ Deep Reinforcement Learning
+- ⬜ Advanced Deep RL
 - ⬜ Obstacle Avoidance
 - ⬜ Energy Optimization
 - ⬜ Urban Air Mobility Simulation
 
-Target Version:
+Status:
 
 ```text
-v1.0.0
+Future Vision
 ```
 
 ---
@@ -546,14 +553,14 @@ v1.0.0
 
 Potential future extensions:
 
-- Multi-agent systems
-- Multiple drones
-- Dynamic weather
-- Air traffic management
-- Delivery optimization
-- RL benchmarks
+- Multi-Agent Systems
+- Multiple Drones
+- Dynamic Weather
+- Air Traffic Management
+- Delivery Optimization
 - Graph Neural Networks (GNNs)
-- Real-world GIS integration
+- GIS Data Fusion
+- Real-Time Navigation Experiments
 
 ---
 
@@ -564,9 +571,20 @@ Potential future extensions:
 ✅ Phase 2 – Manhattan Grid World
 ✅ Phase 3 – Obstacle Navigation
 ✅ Phase 4 – Analytics
+
 ✅ Phase 5.0 – Manhattan Graph
 ✅ Phase 5A – Mini Manhattan
 ✅ Phase 5B – Neighborhood Manhattan
+✅ Phase 5C – Large Neighborhood Manhattan
 
-🚧 Phase 5C – Large Neighborhood Manhattan
+✅ Phase 5D – Full Manhattan Deep RL
+✅ Phase 5D.5 – Goal-Conditioned Navigation
+✅ Phase 5D.6 – DQN Capacity Study
+
+🚧 Phase 5D.7 – Graph-Based Diagnostics
+
+⬜ Phase 6 – Urban Environment Modeling
+⬜ Phase 7 – 3D Navigation
+⬜ Phase 8 – Advanced Deep RL
+⬜ Phase 9 – Manhattan Drone Navigator
 ```

@@ -566,6 +566,170 @@ Result:
 
 ---
 
+# v0.6.0 - Goal-Conditioned Deep Q-Learning
+
+Release Date: December 2026
+
+## Objectives
+
+Transition from tabular reinforcement learning to Deep Q-Learning on a real Manhattan street network.
+
+---
+
+## Completed Features
+
+### ManhattanGraphEnv
+
+Implemented a graph-based Reinforcement Learning environment using a real Manhattan road network downloaded from OpenStreetMap.
+
+Environment characteristics:
+
+```text
+Nodes : 4630
+Edges : 9915
+```
+
+The agent navigates between arbitrary start and goal nodes.
+
+---
+
+### Goal-Conditioned Navigation
+
+Introduced goal-conditioned learning.
+
+Instead of learning a policy for a single destination, the agent receives the goal as part of the state representation and learns navigation rules that generalize across many different start-goal combinations.
+
+---
+
+### Relative State Representation
+
+Implemented relative features:
+
+```python
+goal_dx
+goal_dy
+
+candidate_dx
+candidate_dy
+
+current_goal_distance
+candidate_goal_distance
+```
+
+This replaced absolute coordinate encoding and significantly improved learning performance.
+
+---
+
+### Deep Q-Network (DQN)
+
+Implemented a neural-network-based Q-function approximation.
+
+DQN v3 architecture:
+
+```text
+6 → 128 → 128 → 1
+```
+
+Parameter count:
+
+```text
+17,537
+```
+
+---
+
+### Episode Diagnostics
+
+Implemented episode-level logging.
+
+Collected metrics:
+
+- start node
+- goal node
+- final node
+- success
+- steps
+- distance to goal
+
+Results stored in:
+
+```text
+results/
+```
+
+---
+
+## Experimental Results
+
+### DQN v3
+
+Training success rate:
+
+```text
+65.7 %
+```
+
+The learning curve showed stable convergence and reached a plateau after approximately 600 episodes.
+
+---
+
+### DQN v4
+
+Architecture:
+
+```text
+6 → 256 → 256 → 1
+```
+
+Parameter count:
+
+```text
+67,841
+```
+
+Result:
+
+```text
+60.9 %
+```
+
+Increasing model capacity did not improve navigation performance.
+
+---
+
+## Lessons Learned
+
+- State representation has a larger impact than network size.
+- Relative features dramatically improve generalization.
+- More parameters do not necessarily improve navigation performance.
+- Experiment tracking and episode diagnostics are essential for RL development.
+- Real road networks introduce challenges that do not appear in simple Grid Worlds.
+
+---
+
+## Current Research Direction
+
+Next phase:
+
+```text
+Phase 5D.5E
+Graph-Based Diagnostics
+```
+
+Planned extension:
+
+```python
+networkx.shortest_path_length(...)
+```
+
+to measure true graph distances instead of coordinate-based distances.
+
+Research Question:
+
+> Is the current performance limit caused by feature representation rather than model capacity?
+
+---
+
 ## v1.0.0 - Manhattan Drone Navigator
 
 Goals:
