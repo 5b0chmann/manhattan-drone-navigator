@@ -65,6 +65,8 @@ Deep Q-Network
         ↓
 Episode Diagnostics
         ↓
+Graph-Based Diagnostics
+        ↓
 Evaluation Pipeline
 ```
 
@@ -143,48 +145,91 @@ not improve navigation performance.
 
 ## Current Findings
 
-### Effective Improvements
+---
+
+## Graph-Based Diagnostics
+
+### Random Agent Baseline
+
+A graph-aware diagnostic pipeline was introduced to analyze failure behavior on the full Manhattan street network.
+
+Metrics:
 
 ```text
-Absolute Coordinates
-        ↓
-Relative State Representation
-        ↓
-Major Performance Increase
+Success Rate
+Graph Distance
+Failure Distribution
+No Path Analysis
 ```
 
-Result:
+Random Agent Results:
 
 ```text
-< 1 %
-↓
-65.7 %
+Episodes            : 100
+Successes           : 1
+Success Rate        : 1%
+
+Average Graph Distance : 34.82
+Median Graph Distance  : 33
+
+No Path Episodes       : 61
 ```
+
+Key Finding:
+
+```text
+Random exploration repeatedly
+terminates in a small number
+of graph regions.
+```
+
+Frequently observed terminal nodes:
+
+```text
+171245253
+3276524465
+374470740
+277481765
+42423514
+486819531
+42433881
+```
+
+The graph-diagnostic pipeline now provides a baseline for comparing future DQN policies.
 
 ---
 
-### Ineffective Improvements
+## Baseline Architecture
+
+### Random Agent Diagnostics
 
 ```text
-17,537 Parameters
+Random Start
         ↓
-67,841 Parameters
+Random Goal
+        ↓
+Random Policy
+        ↓
+Graph Diagnostics
+        ↓
+CSV Logging
 ```
 
-Result:
+Results:
 
 ```text
-65.7 %
-↓
-60.9 %
+Success Rate : 1 %
+
+Average Graph Distance : 34.82
+
+No Path Episodes : 61
 ```
 
-Conclusion:
+Purpose:
 
 ```text
-Feature engineering currently
-has a larger impact than
-network scaling.
+Provide a graph-based baseline
+for comparison with DQN agents.
 ```
 
 ---
@@ -203,6 +248,11 @@ ManhattanGraphEnv
 Goal-Conditioned RL
         ↓
 Graph-Based Diagnostics
+        ✅
+        ↓
+DQN v3 Diagnostics
+        ↓
+Structure Learning Experiments
         ↓
 Building Integration
         ↓
@@ -231,4 +281,43 @@ Deep Reinforcement Learning
 Urban Drone Navigation
         ↓
 Manhattan Drone Navigator
+```
+
+---
+
+## Emerging Research Question
+
+Current evidence suggests that navigation performance is limited more by representation quality than by model size.
+
+Key observations:
+
+```text
+Relative State Representation
+< 1 %
+↓
+65.7 %
+
+DQN Scaling
+65.7 %
+↓
+60.9 %
+```
+
+This raises a new research question:
+
+```text
+Does the agent learn the structure
+of the Manhattan graph or only
+local navigation heuristics?
+```
+
+This question motivates future structure-learning experiments and potential graph-neural-network approaches.
+
+Future Experiment:
+
+```text
+Can an RL agent learn the
+topology of the Manhattan graph,
+or does it only learn local
+navigation heuristics?
 ```

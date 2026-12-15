@@ -401,30 +401,71 @@ Goal:
 
 Analyze navigation failures using graph-aware metrics.
 
-Planned Features:
+---
 
-```python
-networkx.shortest_path_length(
-    graph,
-    final_node,
-    goal_node
-)
-```
+## ✅ Phase 5D.7A – Random Agent Baseline
 
-Research Question:
+Completed:
+
+- ✅ Graph distance logging
+- ✅ Episode-level diagnostics
+- ✅ CSV export
+- ✅ Random-agent benchmark
+
+Results:
 
 ```text
-How close are failed episodes
-to the target node in graph space?
+Episodes            : 100
+Successes           : 1
+Success Rate        : 1%
+
+Average Graph Distance : 34.82
+Median Graph Distance  : 33
+
+No Path Episodes       : 61
 ```
 
-Planned Tasks:
+Key Finding:
 
-- ⬜ Graph distance logging
-- ⬜ Failure cluster analysis
-- ⬜ Route efficiency analysis
-- ⬜ Node centrality analysis
-- ⬜ Error hotspot visualization
+```text
+Random exploration repeatedly
+terminates in a small number of
+graph regions.
+```
+
+Status:
+
+```text
+Completed
+```
+
+---
+
+## 🚧 Phase 5D.7B – DQN v3 Graph Diagnostics
+
+Goal:
+
+Apply the same graph-based diagnostics pipeline to the trained DQN v3 agent.
+
+Research Questions:
+
+```text
+Does the DQN learn meaningful
+graph navigation behavior?
+```
+
+```text
+How much closer does DQN v3
+finish relative to a random agent?
+```
+
+Planned Metrics:
+
+- Success Rate
+- Graph Distance
+- Failure Distribution
+- No-Path Analysis
+- Route Efficiency
 
 Status:
 

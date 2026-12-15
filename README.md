@@ -1432,6 +1432,184 @@ The DQN v3 and DQN v4 results strongly suggest that future progress will come fr
 
 ---
 
+## ✅ Phase 5D.7A – Random Agent Graph Diagnostics
+
+### Objective
+
+Establish a graph-aware baseline for navigation performance on the complete Manhattan street network.
+
+Unlike previous evaluations, this experiment measures not only success rate, but also how far failed episodes terminate from the target node in graph space.
+
+---
+
+### Evaluation Setup
+
+```text
+Environment:
+    Full Manhattan Street Graph
+
+Nodes:
+    4630
+
+Edges:
+    9915
+
+Episodes:
+    100
+
+Maximum Steps:
+    500
+
+Policy:
+    Random Action Selection
+
+Start Node:
+    Random
+
+Goal Node:
+    Random
+```
+
+---
+
+### Graph Diagnostics
+
+For each episode the following information was logged:
+
+```text
+episode
+start_node
+goal_node
+final_node
+success
+steps
+graph_distance
+no_path
+```
+
+Results were stored in:
+
+```text
+results/random_agent_graph_diagnostics.csv
+```
+
+---
+
+### Results
+
+```text
+Episodes            : 100
+Successes           : 1
+Success Rate        : 1.00%
+
+No Path Episodes    : 61
+```
+
+Graph Distance Statistics:
+
+```text
+Count               : 39
+Mean                : 34.82
+Std                 : 12.52
+
+Min                 : 0
+Median              : 33
+Max                 : 61
+```
+
+---
+
+### Successful Episodes
+
+```text
+Successful Episodes : 1
+
+Steps Required      : 481
+```
+
+Route Efficiency:
+
+```text
+A* Route Length     : 134 Nodes
+Random Route Length : 481 Steps
+```
+
+This demonstrates that successful random navigation is extremely inefficient compared to graph search baselines.
+
+---
+
+### Observation
+
+The random agent reached the goal only once in 100 evaluation episodes.
+
+No-path cases occurred frequently:
+
+```text
+61%
+```
+
+Several terminal nodes appeared repeatedly in the failed episodes:
+
+```text
+171245253
+3276524465
+374470740
+277481765
+42423514
+486819531
+42433881
+```
+
+The repeated appearance of these nodes suggests that random exploration does not sample the Manhattan graph uniformly and tends to drift into recurring regions of the network.
+
+---
+
+### Conclusion
+
+The random-agent benchmark establishes the first graph-based baseline for the Manhattan Drone Navigator project.
+
+Key findings:
+
+1. Random exploration is insufficient for solving arbitrary navigation tasks on the Manhattan graph.
+
+2. Graph-distance diagnostics provide significantly more insight than coordinate-based distance metrics.
+
+3. Failure cases tend to terminate in a small number of recurring graph regions.
+
+4. The resulting benchmark serves as a control group for evaluating DQN-based navigation policies.
+
+---
+
+### Next Step
+
+Phase 5D.7B:
+
+```text
+DQN v3 Graph Diagnostics
+```
+
+The same diagnostic pipeline will be applied to the trained DQN v3 agent.
+
+Primary research question:
+
+```text
+Does the DQN learn meaningful
+navigation behavior on the
+Manhattan graph, or does it
+primarily learn local heuristics?
+```
+
+The DQN results will be compared against the random-agent baseline using:
+
+```text
+Success Rate
+Graph Distance
+Failure Distribution
+No-Path Analysis
+```
+
+---
+
 ## ⬜ Phase 6 – Building Data Integration
 
 Goal:
