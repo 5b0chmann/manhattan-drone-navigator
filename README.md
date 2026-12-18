@@ -1580,33 +1580,56 @@ Key findings:
 
 ---
 
-### Next Step
+### Phase 5D.7B – DQN v3 Graph Diagnostics
 
-Phase 5D.7B:
+**Status: Diagnostic implementation completed; validation ongoing.**
 
-```text
-DQN v3 Graph Diagnostics
-```
+The trained goal-conditioned DQN v3 was evaluated on the full Manhattan graph using graph-based navigation diagnostics.
 
-The same diagnostic pipeline will be applied to the trained DQN v3 agent.
+The evaluation includes:
 
-Primary research question:
+- Success rate and final graph distance
+- Directed no-path analysis
+- Route efficiency against shortest paths
+- Node revisit and immediate backtracking statistics
+- Persistent navigation cycle detection
+- Cycle length, entry step, and repetition analysis
 
-```text
-Does the DQN learn meaningful
-navigation behavior on the
-Manhattan graph, or does it
-primarily learn local heuristics?
-```
+#### Latest Evaluation Results
 
-The DQN results will be compared against the random-agent baseline using:
+| Metric | Result |
+| --- | ---: |
+| Episodes | 100 |
+| Success rate | 26% |
+| Failed episodes | 74 |
+| Step-limit failures | 70 |
+| No-path failures | 5 |
+| Persistent-cycle failures | 70 |
+| Share of failures with persistent cycles | 94.59% |
+| Two-step persistent cycles | 40 |
+| Average cycle entry step | 52.27 |
+| Average persistent cycle length | 5.14 |
+| Average cycle repetitions | 159.46 |
 
-```text
-Success Rate
-Graph Distance
-Failure Distribution
-No-Path Analysis
-```
+#### Key Finding
+
+Persistent navigation loops are a dominant observed failure mode of the deterministic DQN v3 policy. Two-step cycles are particularly common, although longer periodic paths also occur.
+
+The results suggest that relative goal-position features support useful local navigation but do not reliably prevent cyclic behavior. This does not establish that the model has learned global graph structure.
+
+#### Limitations and Next Steps
+
+- Validate cycle detection against complete recorded node trajectories.
+- Evaluate DQN v3 and the random-agent baseline on identical start-goal pairs.
+- Use fixed evaluation scenarios for reproducible comparisons.
+- Investigate cycle prevention and richer graph-state representations in subsequent experiments.
+
+The reported statistics come from one randomly sampled evaluation run and should not be interpreted as a direct paired comparison with the random-agent baseline.
+
+Evaluation scripts:
+- `experiments/dqn_v3_graph_diagnostics.py`
+- `experiments/analyze_dqn_v3_loops.py`
+
 
 ---
 
